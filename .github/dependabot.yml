@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+  # ci.txt is compiled with `uv pip compile`; the uv ecosystem keeps its
+  # --python-version and --generate-hashes options when it recompiles.
+  - package-ecosystem: "uv"
+    directory: "/.github/requirements"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      dependencies:
+        patterns: ["*"]
