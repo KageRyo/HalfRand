@@ -7,7 +7,10 @@ from halfrand import HalfRandom, generate, randomNum
 
 class GenerateTests(unittest.TestCase):
     def test_seed_makes_results_reproducible(self):
-        self.assertEqual(generate(10, seed=42), generate(10, seed=42))
+        first = generate(10, seed=42)
+        second = generate(10, seed=42)
+        self.assertEqual(len(first), 10)
+        self.assertEqual(first, second)
 
     def test_adjacent_values_respect_step(self):
         values = generate(100, step=0.025, seed=4)
