@@ -1,6 +1,6 @@
 <div align="center">
 
-# 〰️ HalfRand
+# HalfRand
 
 **Small, reproducible pseudo-random sequences with smooth, bounded changes.**
 
@@ -20,7 +20,7 @@ animations, and tests that need natural-looking variation.
 > HalfRand produces pseudo-random data and is **not suitable for cryptography, security,
 > gambling, or scientific sampling that requires independent observations**.
 
-## ✨ Features
+## Features
 
 - Dependency-free library core built on the Python standard library
 - Reproducible results with local, isolated seeded generators
@@ -29,7 +29,7 @@ animations, and tests that need natural-looking variation.
 - CSV command-line interface
 - Type hints, tests, packaging metadata, and CI
 
-## 📦 Installation
+## Installation
 
 Install the latest release from [PyPI](https://pypi.org/project/halfrand/):
 
@@ -45,7 +45,7 @@ python -m pip install "git+https://github.com/KageRyo/HalfRand.git"
 
 For local development, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 🚀 Quick start
+## Quick start
 
 ### Convenience API
 
@@ -91,7 +91,7 @@ stream = HalfRandom(seed=42).iter(start=0.5)
 first_ten = list(islice(stream, 10))
 ```
 
-## 🖥️ Command line
+## Command line
 
 Installing the package provides a `halfrand` command. It writes CSV to standard output:
 
@@ -108,7 +108,7 @@ halfrand 100 --seed 42 --step 0.05 --lower 0 --upper 1 --output values.csv
 Run `halfrand --help` for all options. The legacy `python main.py` entry point remains
 available and delegates to the same CLI.
 
-## 🧠 How it works
+## How it works
 
 Given the current value `x` and maximum step `s`, HalfRand samples `d` uniformly from
 `[-s, s]` and computes the next value as `x + d`. Configured bounds then clip the value:
@@ -121,7 +121,7 @@ xₙ = clip(xₙ₋₁ + Uniform(-step, step), lower, upper)
 Adjacent values are correlated. The word “half” describes this balance between random
 movement and continuity; it is not a formal statistical term.
 
-## 📚 API reference
+## API reference
 
 ### `generate(count, *, step=0.1, seed=None, start=None, lower=None, upper=None)`
 
@@ -138,14 +138,14 @@ methods. Each instance owns its random state and does not modify `random`'s glob
 The original `randomNum(n)` function is temporarily available but deprecated. New code
 should use `generate(n)`.
 
-## 🤝 Community and support
+## Community and support
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 - Use [GitHub Issues](https://github.com/KageRyo/HalfRand/issues) for reproducible bugs and feature proposals.
 - Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 - Participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## 🏷️ Versioning and releases
+## Versioning and releases
 
 HalfRand follows [Semantic Versioning](https://semver.org/). The initial library release
 is `0.1.0`: its public API is usable, but the `0.x` series leaves room to refine that API
@@ -153,7 +153,7 @@ before committing to `1.0.0` compatibility guarantees. Maintainers can follow th
 [release checklist](CONTRIBUTING.md#releasing); pushing a matching `v*` tag triggers the
 automated PyPI and GitHub release workflow.
 
-## 📄 License
+## License
 
 HalfRand is available under the [MIT License](LICENSE).
 
